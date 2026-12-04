@@ -13,6 +13,7 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and 
 
 ### Changed
 
+- **Every sound at the same level.** Recordings differed by up to 26 dB, so rain, the stream or the fire got lost next to the train or the cricket. Each sound now records its measured loudness and the player brings them all to the same level, leaving thunder, birdsong, the cricket and the fire a little lower as accents. The files are unchanged. Every sound starts at 50%, the scenes were rebalanced, and a limiter keeps loud moments from distorting. `npm run loudness` re-measures every sound.
 - **Summer night** replaces *Fan night*: the mine fan with the cricket. In Italian the mine fan is now called *Ventilatore*.
 - **Full rows with 17 sounds.** Pads use 2, 3 or 6 columns, and the last pad is two columns wide. Scenes form four rows of three on wide screens.
 

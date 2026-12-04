@@ -27,6 +27,7 @@
   },
   "type": "module",
   "scripts": {
+    "loudness": "node scripts/measure-loudness.mjs",
     "dev": "next dev",
     "build": "next build && node scripts/postbuild.mjs",
     "lint": "eslint .",

@@ -48,6 +48,7 @@ gesture ──▶ store action ──▶ setMix / setPlaying ──▶ effect �
 - **The engine is declarative.** An effect calls `engine.apply({ playing, master, levels })` after every change. The engine loads what is missing, ramps gains, releases sounds that are no longer wanted, and suspends the AudioContext 450 ms after a pause.
 - **Starting audio needs a gesture.** Browsers block audio that starts on its own. `engine.unlock()` creates or resumes the AudioContext and is called only from click, tap and key handlers: toggling a sound on, Play, loading a scene, Undo. `apply()` never resumes. Restored mixes and shared links therefore always start paused.
 - **Engine status** (`supported`, `running`, the per-sound `loading`/`ready`/`error`) reaches React through `useSyncExternalStore`.
+- **Every sound is levelled.** Each catalog entry records its measured loudness (`loudness`, in LUFS, from `npm run loudness`). The engine multiplies the slider’s gain by `levelGain()`, which brings every sound to `TARGET_LOUDNESS` (−28 LUFS), less an optional `offset` for accents such as thunder or the cricket. The files stay untouched. A fast limiter after the sleep-timer fade catches peaks when quiet, crackly recordings are turned up.
 - **One engine per page**, kept on `globalThis.__cozymixEngine`, so hot reloads do not stack AudioContexts. The browser tests read its output level there too.
 
 ## Audio
@@ -114,7 +115,7 @@ Playwright’s WebKit build for Windows has no Web Audio, so tests that need sou
 ## Adding a sound
 
 1. Verify the license and add it to `SOUND_SOURCES.md`, then put the file in `public/audio/`. For a synthesized sound, add a generator to `dsp.ts` instead.
-2. Add an entry to `sounds` in `lib/catalog.ts`, and its id to `SoundId`.
+2. Add an entry to `sounds` in `lib/catalog.ts`, and its id to `SoundId`. Run `npm run loudness` (needs FFmpeg) and copy the measured LUFS into `loudness`.
 3. Add the name and hint to both languages in `lib/i18n.ts`, and an icon under the same id in `ui/icons.tsx`. TypeScript fails until both exist.
 4. Update `AUDIO_MEGABYTES` in `lib/catalog.ts` if the total size changes (a unit test says so). Nothing to add to `public/sw.js`: recordings are kept for offline use when played or downloaded.
 5. Run the checks. The unit tests confirm the file exists on disk.

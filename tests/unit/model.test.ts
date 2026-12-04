@@ -1,7 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
-import { AUDIO_MEGABYTES, audioFiles, scenes, sounds, isSoundId } from "../../src/lib/catalog.ts";
+import {
+  AUDIO_MEGABYTES,
+  TARGET_LOUDNESS,
+  audioFiles,
+  isSoundId,
+  levelDb,
+  levelGain,
+  scenes,
+  sounds,
+} from "../../src/lib/catalog.ts";
 import { OFFLINE_CACHE } from "../../src/lib/base.ts";
 import {
   activeIds,
@@ -46,6 +55,21 @@ test("the offline worker shares the page's cache and does not pre-download recor
   assert.doesNotMatch(worker, /\/audio\/[^"]+\.(mp3|wav|ogg)/);
 });
 
+test("every sound is levelled to the same loudness, with small deliberate offsets", () => {
+  for (const sound of sounds) {
+    // Measured values (npm run loudness), within what recordings plausibly are.
+    assert.ok(sound.loudness < -6 && sound.loudness > -50, sound.id);
+    // Offsets only ever make an accent quieter, and only a little.
+    const offset = sound.offset ?? 0;
+    assert.ok(offset <= 0 && offset >= -6, sound.id);
+    assert.equal(levelDb(sound), TARGET_LOUDNESS + offset - sound.loudness);
+    // A quiet recording is not pushed into its own noise floor, and no
+    // sound is turned down to nothing.
+    assert.ok(levelDb(sound) <= 12 && levelDb(sound) >= -20, `${sound.id}: ${levelDb(sound)} dB`);
+    assert.ok(Math.abs(levelGain(sound) - 10 ** (levelDb(sound) / 20)) < 1e-12, sound.id);
+  }
+});
+
 test("the download size shown to people matches the recordings", () => {
   const bytes = audioFiles.reduce((sum, file) => sum + statSync(`public${file}`).size, 0);
   assert.equal(Math.round(bytes / 1e6), AUDIO_MEGABYTES);
@@ -66,10 +90,10 @@ test("scenes only use known sounds, at audible levels", () => {
 test("toggle turns a sound on at its remembered volume, and off again", () => {
   const on = toggle(emptyMix(), "rain");
   assert.deepEqual(activeIds(on), ["rain"]);
-  assert.equal(on.tracks.rain.volume, 0.6);
+  assert.equal(on.tracks.rain.volume, 0.5);
   const off = toggle(on, "rain");
   assert.deepEqual(activeIds(off), []);
-  assert.equal(off.tracks.rain.volume, 0.6);
+  assert.equal(off.tracks.rain.volume, 0.5);
 });
 
 test("toggling on a sound whose slider is at zero gives it a sensible level", () => {

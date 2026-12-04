@@ -22,7 +22,7 @@ test("Share copies a link that recreates the mix", async ({ page, context, brows
   await page.getByRole("button", { name: "Share" }).click();
   await expect(page.locator(".toast")).toContainText("Link copied");
   const link = await page.evaluate(() => navigator.clipboard.readText());
-  expect(link).toMatch(/#mix=wind\.20,waves\.65$/);
+  expect(link).toMatch(/#mix=wind\.30,waves\.60$/);
 });
 
 test("the sleep timer counts down on the wall clock, fades, then pauses", async ({ page }) => {

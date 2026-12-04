@@ -1,6 +1,6 @@
 # Sound sources and licensing
 
-Every sound in CozyMix is either a recording with verified provenance or original work made for the project. The recordings in `public/audio` are bundled **unchanged**, except where a note below says the file was converted to MP3; loop crossfades are applied in memory at playback. CozyMix never hotlinks audio and never contacts the original hosts.
+Every sound in CozyMix is either a recording with verified provenance or original work made for the project. The recordings in `public/audio` are bundled **unchanged**, except where a note below says the file was converted to MP3; loop crossfades and loudness levelling are applied in memory at playback. CozyMix never hotlinks audio and never contacts the original hosts.
 
 | Sound (id) | File or implementation | Source | Creator | License |
 | --- | --- | --- | --- | --- |

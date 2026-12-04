@@ -2,14 +2,15 @@
  * The Web Audio engine. The UI describes what it wants to hear with `apply()`
  * and the engine works out the rest: loading, starting, fading and stopping.
  *
- * Graph: voice gains → master → fade (sleep timer) → analyser → speakers.
+ * Graph: voice gains (slider × levelling) → master → fade (sleep timer)
+ * → limiter → analyser → speakers.
  *
  * Browsers only allow audio to start inside a user gesture, so the context is
  * created and resumed in `unlock()`, which the UI calls synchronously from a
  * click or key handler. `apply()` never resumes; it only ever suspends.
  */
 import { asset } from "../lib/base.ts";
-import { sounds, type Sound, type SoundId } from "../lib/catalog.ts";
+import { levelGain, sounds, type Sound, type SoundId } from "../lib/catalog.ts";
 import { generate, seamless } from "./dsp.ts";
 
 export type SoundStatus = "loading" | "ready" | "error";
@@ -89,7 +90,15 @@ export class AudioEngine {
       this.analyser = ctx.createAnalyser();
       this.analyser.fftSize = 1024;
       this.master.gain.value = 0;
-      this.master.connect(this.fade).connect(this.analyser).connect(ctx.destination);
+      // Levelling turns quiet recordings up, so the rare loud crackle or many
+      // sounds at once could clip: a fast limiter catches the peaks only.
+      const limiter = ctx.createDynamicsCompressor();
+      limiter.threshold.value = -3;
+      limiter.knee.value = 0;
+      limiter.ratio.value = 20;
+      limiter.attack.value = 0.002;
+      limiter.release.value = 0.15;
+      this.master.connect(this.fade).connect(limiter).connect(this.analyser).connect(ctx.destination);
       ctx.onstatechange = () => this.update({ running: ctx.state === "running" });
     }
     if (this.ctx.state !== "running") void this.ctx.resume().catch(() => {});
@@ -112,7 +121,7 @@ export class AudioEngine {
       const level = desired.levels[sound.id];
       if (level === undefined) continue;
       const voice = this.voices.get(sound.id) ?? this.createVoice(sound);
-      voice.gain.gain.setTargetAtTime(curve(level), now, RAMP);
+      voice.gain.gain.setTargetAtTime(curve(level) * levelGain(sound), now, RAMP);
     }
 
     clearTimeout(this.suspendTimer);
