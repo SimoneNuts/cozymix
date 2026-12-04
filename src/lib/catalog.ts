@@ -15,6 +15,7 @@ export type SoundId =
   | "crickets"
   | "fireplace"
   | "cafe"
+  | "typing"
   | "train"
   | "car"
   | "spaceship"
@@ -47,6 +48,14 @@ type Common = {
   /** Hue (0–360) used for the pad tint and the ambient glow. */
   hue: number;
   defaultVolume: number;
+  /**
+   * Integrated loudness of the file (or of the generator's output) in LUFS,
+   * as measured by `npm run loudness`. The engine uses it to bring every
+   * sound to the same level at the same slider position.
+   */
+  loudness: number;
+  /** A deliberate step away from the common level, in dB: accents sit lower. */
+  offset?: number;
   credit: Credit;
 };
 
@@ -94,7 +103,8 @@ export const sounds: readonly Sound[] = [
     file: "/audio/rain-window.mp3",
     crossfade: 4,
     hue: 212,
-    defaultVolume: 0.6,
+    defaultVolume: 0.5,
+    loudness: -37.7,
     credit: freesound("Legnalegna55", 553390),
   },
   {
@@ -103,7 +113,9 @@ export const sounds: readonly Sound[] = [
     file: "/audio/thunder.mp3",
     everySeconds: [18, 55],
     hue: 262,
-    defaultVolume: 0.35,
+    defaultVolume: 0.5,
+    loudness: -21.3,
+    offset: -2,
     credit: freesound("Kinoton", 397952),
   },
   {
@@ -112,7 +124,8 @@ export const sounds: readonly Sound[] = [
     file: "/audio/wind-pine-forest.mp3",
     crossfade: 4,
     hue: 176,
-    defaultVolume: 0.35,
+    defaultVolume: 0.5,
+    loudness: -24.5,
     credit: {
       author: "W.carter",
       license: "CC BY-SA 4.0",
@@ -127,6 +140,7 @@ export const sounds: readonly Sound[] = [
     crossfade: 4,
     hue: 194,
     defaultVolume: 0.5,
+    loudness: -23.1,
     credit: {
       author: "Luftrum",
       license: "CC BY 3.0",
@@ -140,7 +154,8 @@ export const sounds: readonly Sound[] = [
     file: "/audio/stream.mp3",
     crossfade: 3,
     hue: 105,
-    defaultVolume: 0.6,
+    defaultVolume: 0.5,
+    loudness: -38.4,
     credit: {
       author: "FractalStudios",
       license: "CC0 1.0",
@@ -153,7 +168,9 @@ export const sounds: readonly Sound[] = [
     file: "/audio/birds-dawn.mp3",
     crossfade: 4,
     hue: 55,
-    defaultVolume: 0.4,
+    defaultVolume: 0.5,
+    loudness: -19.5,
+    offset: -2,
     credit: {
       author: "Robert EA Harvey",
       license: "CC BY-SA 4.0",
@@ -169,7 +186,9 @@ export const sounds: readonly Sound[] = [
     file: "/audio/cricket-night.mp3",
     crossfade: 2,
     hue: 245,
-    defaultVolume: 0.35,
+    defaultVolume: 0.5,
+    loudness: -13.0,
+    offset: -4,
     credit: {
       author: "Jidanni",
       license: "CC BY-SA 4.0",
@@ -186,6 +205,8 @@ export const sounds: readonly Sound[] = [
     crossfade: 2,
     hue: 22,
     defaultVolume: 0.5,
+    loudness: -39.3,
+    offset: -3,
     credit: freesound("ceich93", 263864),
   },
   {
@@ -194,8 +215,26 @@ export const sounds: readonly Sound[] = [
     file: "/audio/coffee-shop.mp3",
     crossfade: 3,
     hue: 34,
-    defaultVolume: 0.4,
+    defaultVolume: 0.5,
+    loudness: -26.1,
     credit: freesound("Trainscough5407", 404478),
+  },
+  {
+    id: "typing",
+    kind: "loop",
+    file: "/audio/typing.mp3",
+    crossfade: 2,
+    hue: 140,
+    defaultVolume: 0.5,
+    loudness: -43.8,
+    offset: -4,
+    credit: {
+      author: "Dustin_Davis",
+      license: "CC0 1.0",
+      url: "https://commons.wikimedia.org/wiki/File:399603_dustin-davis_typing.wav",
+      // A two-minute excerpt of a 13-minute recording; see SOUND_SOURCES.md.
+      modified: true,
+    },
   },
   {
     id: "train",
@@ -203,7 +242,8 @@ export const sounds: readonly Sound[] = [
     file: "/audio/train.mp3",
     crossfade: 3,
     hue: 232,
-    defaultVolume: 0.45,
+    defaultVolume: 0.5,
+    loudness: -16.2,
     credit: freesound("Throndronis", 799526),
   },
   {
@@ -212,7 +252,8 @@ export const sounds: readonly Sound[] = [
     file: "/audio/car-ride.mp3",
     crossfade: 2,
     hue: 200,
-    defaultVolume: 0.55,
+    defaultVolume: 0.5,
+    loudness: -36.0,
     credit: freesound("priesjensen", 495795),
   },
   {
@@ -221,7 +262,8 @@ export const sounds: readonly Sound[] = [
     file: "/audio/spaceship.mp3",
     crossfade: 4,
     hue: 275,
-    defaultVolume: 0.3,
+    defaultVolume: 0.5,
+    loudness: -18.7,
     credit: freesound("nick121087", 234316),
   },
   {
@@ -230,7 +272,8 @@ export const sounds: readonly Sound[] = [
     file: "/audio/heater.mp3",
     crossfade: 3,
     hue: 12,
-    defaultVolume: 0.45,
+    defaultVolume: 0.5,
+    loudness: -28.9,
     credit: {
       author: "u_sqbdol9i82 / Pixabay",
       license: "Pixabay Content License",
@@ -246,7 +289,8 @@ export const sounds: readonly Sound[] = [
     file: "/audio/fan-mine.mp3",
     crossfade: 3,
     hue: 300,
-    defaultVolume: 0.4,
+    defaultVolume: 0.5,
+    loudness: -25.6,
     credit: workWithSounds("Technical Museum of Slovenia", "WWS_Ventilationfan.ogg"),
   },
   {
@@ -255,7 +299,8 @@ export const sounds: readonly Sound[] = [
     file: "/audio/fan-paper-mill.mp3",
     crossfade: 3,
     hue: 75,
-    defaultVolume: 0.4,
+    defaultVolume: 0.5,
+    loudness: -22.9,
     credit: workWithSounds("Torsten Nilsson", "WWS_Vacuumfan.ogg"),
   },
   {
@@ -264,7 +309,8 @@ export const sounds: readonly Sound[] = [
     file: "/audio/cooker-hood.mp3",
     crossfade: 3,
     hue: 350,
-    defaultVolume: 0.4,
+    defaultVolume: 0.5,
+    loudness: -28.4,
     credit: workWithSounds("La Fonderie", "WWS_Cookerhood.ogg"),
   },
   {
@@ -272,10 +318,24 @@ export const sounds: readonly Sound[] = [
     kind: "generated",
     generator: "brown",
     hue: 30,
-    defaultVolume: 0.35,
+    defaultVolume: 0.5,
+    loudness: -14.9,
     credit: original,
   },
 ];
+
+/** The level every sound is brought to before its slider, in LUFS. */
+export const TARGET_LOUDNESS = -28;
+
+/** How much the engine turns a sound up or down to level it, in dB. */
+export function levelDb(sound: Sound): number {
+  return TARGET_LOUDNESS + (sound.offset ?? 0) - sound.loudness;
+}
+
+/** `levelDb` as a gain factor for a Web Audio gain node. */
+export function levelGain(sound: Sound): number {
+  return 10 ** (levelDb(sound) / 20);
+}
 
 export const soundIds: readonly SoundId[] = sounds.map((sound) => sound.id);
 
@@ -293,7 +353,7 @@ export function isSoundId(id: string): id is SoundId {
  * Size of every recording together, in megabytes (10^6 bytes), as shown on
  * the "Download all sounds" button. A unit test checks it against the files.
  */
-export const AUDIO_MEGABYTES = 21;
+export const AUDIO_MEGABYTES = 23;
 
 /** Files to keep for offline use. Generated sounds need none. */
 export const audioFiles: readonly string[] = sounds.flatMap((sound) =>
@@ -320,17 +380,19 @@ export type Scene = {
   levels: Partial<Record<SoundId, number>>;
 };
 
+// Every sound is levelled, so a scene's numbers mean the same for each sound:
+// about 0.6 for the main sound, 0.3–0.45 for what sits behind it.
 export const scenes: readonly Scene[] = [
-  { id: "rainy-window", levels: { rain: 0.65, wind: 0.15 } },
-  { id: "storm", levels: { rain: 0.7, thunder: 0.45, wind: 0.3 } },
-  { id: "cabin", levels: { fireplace: 0.6, rain: 0.3, wind: 0.15, stream: 0.25 } },
-  { id: "cafe", levels: { cafe: 0.55, rain: 0.25 } },
-  { id: "night-train", levels: { train: 0.6, rain: 0.3 } },
-  { id: "seaside", levels: { waves: 0.65, wind: 0.2 } },
-  { id: "focus", levels: { brown: 0.5, rain: 0.2 } },
-  { id: "night-drive", levels: { car: 0.6, rain: 0.35 } },
-  { id: "deep-space", levels: { spaceship: 0.45, brown: 0.2 } },
-  { id: "forest-dawn", levels: { birds: 0.45, stream: 0.4, wind: 0.15 } },
-  { id: "summer-night", levels: { fan: 0.45, crickets: 0.3 } },
-  { id: "winter-night", levels: { heater: 0.5, wind: 0.25, rain: 0.15 } },
+  { id: "rainy-window", levels: { rain: 0.6, wind: 0.3 } },
+  { id: "storm", levels: { rain: 0.65, thunder: 0.55, wind: 0.4 } },
+  { id: "cabin", levels: { fireplace: 0.6, rain: 0.4, wind: 0.3, stream: 0.3 } },
+  { id: "cafe", levels: { cafe: 0.6, rain: 0.35 } },
+  { id: "night-train", levels: { train: 0.6, rain: 0.35 } },
+  { id: "seaside", levels: { waves: 0.6, wind: 0.3 } },
+  { id: "focus", levels: { typing: 0.55, brown: 0.4, rain: 0.3 } },
+  { id: "night-drive", levels: { car: 0.6, rain: 0.4 } },
+  { id: "deep-space", levels: { spaceship: 0.6, brown: 0.35 } },
+  { id: "forest-dawn", levels: { birds: 0.5, stream: 0.45, wind: 0.3 } },
+  { id: "summer-night", levels: { fan: 0.55, crickets: 0.4 } },
+  { id: "winter-night", levels: { heater: 0.55, wind: 0.4, rain: 0.3 } },
 ];

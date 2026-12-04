@@ -22,7 +22,7 @@ test("Share copies a link that recreates the mix", async ({ page, context, brows
   await page.getByRole("button", { name: "Share" }).click();
   await expect(page.locator(".toast")).toContainText("Link copied");
   const link = await page.evaluate(() => navigator.clipboard.readText());
-  expect(link).toMatch(/#mix=wind\.20,waves\.65$/);
+  expect(link).toMatch(/#mix=wind\.30,waves\.60$/);
 });
 
 test("the sleep timer counts down on the wall clock, fades, then pauses", async ({ page }) => {
@@ -70,6 +70,30 @@ test("Italian browsers get Italian, and the choice is remembered", async ({ brow
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("button", { name: "Rain", exact: true })).toBeVisible();
+  expect(problems).toEqual([]);
+  await context.close();
+});
+
+test("the theme follows the system until one is picked, and is remembered", async ({ browser }) => {
+  const context = await browser.newContext({ colorScheme: "dark" });
+  const page = await context.newPage();
+  const problems = await openApp(page, "./", { audio: false });
+  const html = page.locator("html");
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  const dark = await background();
+
+  await page.getByRole("button", { name: "Switch to light theme" }).click();
+  await expect(html).toHaveAttribute("data-theme", "light");
+  await expect.poll(background).not.toBe(dark);
+  await expect(page.getByRole("button", { name: "Switch to dark theme" })).toBeVisible();
+
+  // The pick wins over the system, from the first paint after a reload.
+  await page.reload();
+  await expect(html).toHaveAttribute("data-theme", "light");
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  await expect(html).toHaveAttribute("data-theme", "dark");
   expect(problems).toEqual([]);
   await context.close();
 });

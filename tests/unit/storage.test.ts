@@ -10,8 +10,40 @@ import {
   serializeMix,
   serializeSaved,
   type SavedMix,
+  KEYS,
+  THEME_BOOT_SCRIPT,
+  parseTheme,
 } from "../../src/lib/storage.ts";
 import { decodeShare, encodeShare } from "../../src/lib/share.ts";
+
+test("a picked theme is read back; anything else follows the system", () => {
+  assert.equal(parseTheme("light"), "light");
+  assert.equal(parseTheme("dark"), "dark");
+  for (const raw of [null, "", "Light", "auto", "{}"]) assert.equal(parseTheme(raw), undefined, String(raw));
+});
+
+test("the head script applies the picked theme, or the system's, and never throws", () => {
+  const run = (stored: string | null | Error, systemLight: boolean) => {
+    const root = { dataset: {} as Record<string, string> };
+    const localStorage = {
+      getItem(key: string) {
+        assert.equal(key, KEYS.theme);
+        if (stored instanceof Error) throw stored;
+        return stored;
+      },
+    };
+    const matchMedia = () => ({ matches: systemLight });
+    new Function("localStorage", "matchMedia", "document", THEME_BOOT_SCRIPT)(localStorage, matchMedia, {
+      documentElement: root,
+    });
+    return root.dataset.theme;
+  };
+  assert.equal(run("light", false), "light");
+  assert.equal(run("dark", true), "dark");
+  assert.equal(run(null, true), "light");
+  assert.equal(run("nonsense", false), "dark");
+  assert.equal(run(new Error("private mode"), true), "light");
+});
 
 test("a stored mix round-trips", () => {
   const mix = setMaster(setVolume(emptyMix(), "train", 0.33), 0.7);

@@ -10,6 +10,7 @@ import { SoundGrid } from "./pad";
 import { InfoSheet, SaveSheet, TimerSheet } from "./sheets";
 import { StoreProvider, useEngine, useStore } from "./store";
 import { useServiceWorker, useSessionIntegration } from "./system";
+import { useTheme } from "./theme";
 import { ToastProvider } from "./toast";
 
 const subscribeNothing = () => () => {};
@@ -89,6 +90,7 @@ function Shell() {
 
 function Header({ onInfo }: { onInfo: () => void }) {
   const { t, locale, setLocale } = useLocale();
+  const { theme, toggle } = useTheme();
   return (
     <header className="header">
       <div className="brand">
@@ -109,6 +111,14 @@ function Header({ onInfo }: { onInfo: () => void }) {
           onClick={() => setLocale(locale === "en" ? "it" : "en")}
         >
           {locale === "en" ? "IT" : "EN"}
+        </button>
+        <button
+          type="button"
+          className="icon-button"
+          aria-label={theme === "dark" ? t.app.toLight : t.app.toDark}
+          onClick={toggle}
+        >
+          <Icon name={theme === "dark" ? "sun" : "moon"} />
         </button>
         <button type="button" className="icon-button" aria-label={t.app.menu} onClick={onInfo}>
           <Icon name="info" />

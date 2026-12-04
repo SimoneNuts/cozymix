@@ -19,6 +19,8 @@ const en = {
     switchTo: "Italiano",
     switchToLabel: "Passa all’italiano",
     menu: "About and settings",
+    toLight: "Switch to light theme",
+    toDark: "Switch to dark theme",
   },
   sounds: {
     rain: { name: "Rain", hint: "On the window" },
@@ -30,6 +32,7 @@ const en = {
     crickets: { name: "Cricket", hint: "A night in the hills" },
     fireplace: { name: "Fireplace", hint: "Embers and crackle" },
     cafe: { name: "Café", hint: "Cups and soft voices" },
+    typing: { name: "Typing", hint: "Keys on a quiet desk" },
     train: { name: "Train", hint: "A seat by the window" },
     car: { name: "Car ride", hint: "Danish roads, inside" },
     spaceship: { name: "Spaceship", hint: "A low engine rumble" },
@@ -161,6 +164,8 @@ const it: Messages = {
     switchTo: "English",
     switchToLabel: "Switch to English",
     menu: "Informazioni e impostazioni",
+    toLight: "Passa al tema chiaro",
+    toDark: "Passa al tema scuro",
   },
   sounds: {
     rain: { name: "Pioggia", hint: "Sul vetro" },
@@ -172,6 +177,7 @@ const it: Messages = {
     crickets: { name: "Grillo", hint: "Una notte in collina" },
     fireplace: { name: "Camino", hint: "Brace e scoppiettio" },
     cafe: { name: "Caffè", hint: "Tazzine e voci basse" },
+    typing: { name: "Tastiera", hint: "Qualcuno che scrive" },
     train: { name: "Treno", hint: "Un posto al finestrino" },
     car: { name: "In auto", hint: "Strade danesi, da dentro" },
     spaceship: { name: "Astronave", hint: "Un rombo di motori" },

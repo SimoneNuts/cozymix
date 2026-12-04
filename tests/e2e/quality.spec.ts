@@ -91,6 +91,6 @@ test("keyboard: every sound is reachable and adjustable", async ({ page }) => {
   await page.keyboard.press("Tab");
   await expect(page.getByRole("slider", { name: "Wind volume" })).toBeFocused();
   await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("slider", { name: "Wind volume" })).toHaveValue("36");
+  await expect(page.getByRole("slider", { name: "Wind volume" })).toHaveValue("51");
   await expectAudible(page);
 });

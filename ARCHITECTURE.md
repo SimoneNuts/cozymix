@@ -48,6 +48,8 @@ gesture ──▶ store action ──▶ setMix / setPlaying ──▶ effect �
 - **The engine is declarative.** An effect calls `engine.apply({ playing, master, levels })` after every change. The engine loads what is missing, ramps gains, releases sounds that are no longer wanted, and suspends the AudioContext 450 ms after a pause.
 - **Starting audio needs a gesture.** Browsers block audio that starts on its own. `engine.unlock()` creates or resumes the AudioContext and is called only from click, tap and key handlers: toggling a sound on, Play, loading a scene, Undo. `apply()` never resumes. Restored mixes and shared links therefore always start paused.
 - **Engine status** (`supported`, `running`, the per-sound `loading`/`ready`/`error`) reaches React through `useSyncExternalStore`.
+- **Every sound is levelled.** Each catalog entry records its measured loudness (`loudness`, in LUFS, from `npm run loudness`). The engine multiplies the slider’s gain by `levelGain()`, which brings every sound to `TARGET_LOUDNESS` (−28 LUFS), less an optional `offset` for accents such as thunder or the cricket. The files stay untouched. A fast limiter after the sleep-timer fade catches peaks when quiet, crackly recordings are turned up.
+- **Themes.** Colours are tokens on `:root` (dark) and `:root[data-theme="light"]`. A tiny script in the page head (`THEME_BOOT_SCRIPT` in `lib/storage.ts`) sets `data-theme` before the first paint: the theme picked with the header button (`cozymix.theme`), or else the system’s. `ui/theme.ts` keeps it in step afterwards, follows the system while nothing is picked, and updates the browser’s theme colour.
 - **One engine per page**, kept on `globalThis.__cozymixEngine`, so hot reloads do not stack AudioContexts. The browser tests read its output level there too.
 
 ## Audio
@@ -90,7 +92,7 @@ The parsers never throw. Unknown sounds are dropped, levels are clamped, and inv
 
 ## Interface
 
-- **Grids**: pads use 2 columns on phones, 3 from 640 px and 6 from 1200 px. With 17 sounds each count leaves the last row one place short, so the last pad (brown noise) is always two columns wide. Scenes scroll sideways on phones and form a 3-column grid from 900 px (12 scenes, four rows). A Playwright test checks that every row is full at 320–1440 px, so adding a sound or a scene that breaks the rows fails it: change the column counts with it.
+- **Grids**: pads use 2 columns on phones, 3 from 640 px and 6 from 1200 px, so 18 sounds fill every row. Scenes scroll sideways on phones and form a 3-column grid from 900 px (12 scenes, four rows). A Playwright test checks that every row is full at 320–1440 px, so adding a sound or a scene that breaks the rows fails it: change the column counts with it.
 - **Pads**: the toggle button (named after the sound, with `aria-pressed`) and a native range slider. The pad has `data-state` set to `off`, `loading`, `error`, `paused` or `playing`. The meter bars only animate when the state is `playing`, which means the engine is running and that sound’s buffer is ready.
 - **Dock**: fixed at the bottom, within thumb reach. On phones it has two rows: Play, title and timer on top, then master volume, Save and Share. On wide screens it is a single row. While sound plays, the Play button glows with the analyser level.
 - **Ambient glow**: up to four blurred radial gradients in the hues of the active sounds. They drift only while playing.
@@ -114,7 +116,7 @@ Playwright’s WebKit build for Windows has no Web Audio, so tests that need sou
 ## Adding a sound
 
 1. Verify the license and add it to `SOUND_SOURCES.md`, then put the file in `public/audio/`. For a synthesized sound, add a generator to `dsp.ts` instead.
-2. Add an entry to `sounds` in `lib/catalog.ts`, and its id to `SoundId`.
+2. Add an entry to `sounds` in `lib/catalog.ts`, and its id to `SoundId`. Run `npm run loudness` (needs FFmpeg) and copy the measured LUFS into `loudness`.
 3. Add the name and hint to both languages in `lib/i18n.ts`, and an icon under the same id in `ui/icons.tsx`. TypeScript fails until both exist.
 4. Update `AUDIO_MEGABYTES` in `lib/catalog.ts` if the total size changes (a unit test says so). Nothing to add to `public/sw.js`: recordings are kept for offline use when played or downloaded.
 5. Run the checks. The unit tests confirm the file exists on disk.

@@ -22,7 +22,7 @@ Every new sound needs verified provenance in `SOUND_SOURCES.md` before anything 
 
 - [x] Morning birdsong
 - [x] A stream
-- [ ] Typing and turning pages
+- [x] Typing (turning pages still to come)
 - [x] A fan (three: a mine fan, a paper mill and a cooker hood)
 - [x] A car ride, a spaceship and a heater
 
