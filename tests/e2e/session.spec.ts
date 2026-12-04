@@ -74,6 +74,30 @@ test("Italian browsers get Italian, and the choice is remembered", async ({ brow
   await context.close();
 });
 
+test("the theme follows the system until one is picked, and is remembered", async ({ browser }) => {
+  const context = await browser.newContext({ colorScheme: "dark" });
+  const page = await context.newPage();
+  const problems = await openApp(page, "./", { audio: false });
+  const html = page.locator("html");
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  const dark = await background();
+
+  await page.getByRole("button", { name: "Switch to light theme" }).click();
+  await expect(html).toHaveAttribute("data-theme", "light");
+  await expect.poll(background).not.toBe(dark);
+  await expect(page.getByRole("button", { name: "Switch to dark theme" })).toBeVisible();
+
+  // The pick wins over the system, from the first paint after a reload.
+  await page.reload();
+  await expect(html).toHaveAttribute("data-theme", "light");
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  expect(problems).toEqual([]);
+  await context.close();
+});
+
 test("without Web Audio, a clear message and controls that still work", async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(window, "AudioContext", { value: undefined, configurable: true });

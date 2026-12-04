@@ -12,7 +12,21 @@ export const KEYS = {
   mix: "cozymix.mix.v2",
   saved: "cozymix.saved.v2",
   locale: "cozymix.locale",
+  theme: "cozymix.theme",
 } as const;
+
+export type Theme = "light" | "dark";
+
+/** The theme someone picked, or undefined to follow the system. */
+export function parseTheme(raw: string | null): Theme | undefined {
+  return raw === "light" || raw === "dark" ? raw : undefined;
+}
+
+/**
+ * Runs in the page head before anything paints, so the splash and the app
+ * open in the right theme. Kept as a string because it cannot import modules.
+ */
+export const THEME_BOOT_SCRIPT = `(function(){var t;try{t=localStorage.getItem(${JSON.stringify(KEYS.theme)})}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()`;
 
 export type SavedMix = {
   id: string;

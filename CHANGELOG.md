@@ -8,6 +8,7 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and 
 
 - **Car ride**: the inside of a car on Danish roads, by priesjensen (CC0, via Freesound).
 - **Spaceship**: a low, rumbling spaceship interior, by nick121087 (CC0, via Freesound).
+- **Light and dark theme button** in the header. CozyMix follows the system until you pick one, then remembers it, with no flash of the wrong theme on the next visit.
 - **Typing**: someone typing on a computer keyboard, by Dustin Davis (CC0, via Wikimedia Commons from Freesound), two minutes picked from a 13-minute recording. *Deep focus* now starts with it.
 - **Heater**: 90 seconds of steady warm-air noise from a 10-minute recording by u_sqbdol9i82 on Pixabay (Pixabay Content License).
 - **Four new scenes**: *Night drive* (car and rain), *Deep space* (spaceship and brown noise), *Forest dawn* (birdsong, stream and wind) and *Winter night* (heater, wind and a little rain). Birdsong and the heater now have a scene.

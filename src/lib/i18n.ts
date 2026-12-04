@@ -19,6 +19,8 @@ const en = {
     switchTo: "Italiano",
     switchToLabel: "Passa all’italiano",
     menu: "About and settings",
+    toLight: "Switch to light theme",
+    toDark: "Switch to dark theme",
   },
   sounds: {
     rain: { name: "Rain", hint: "On the window" },
@@ -162,6 +164,8 @@ const it: Messages = {
     switchTo: "English",
     switchToLabel: "Switch to English",
     menu: "Informazioni e impostazioni",
+    toLight: "Passa al tema chiaro",
+    toDark: "Passa al tema scuro",
   },
   sounds: {
     rain: { name: "Pioggia", hint: "Sul vetro" },

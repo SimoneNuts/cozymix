@@ -49,6 +49,7 @@ gesture ──▶ store action ──▶ setMix / setPlaying ──▶ effect �
 - **Starting audio needs a gesture.** Browsers block audio that starts on its own. `engine.unlock()` creates or resumes the AudioContext and is called only from click, tap and key handlers: toggling a sound on, Play, loading a scene, Undo. `apply()` never resumes. Restored mixes and shared links therefore always start paused.
 - **Engine status** (`supported`, `running`, the per-sound `loading`/`ready`/`error`) reaches React through `useSyncExternalStore`.
 - **Every sound is levelled.** Each catalog entry records its measured loudness (`loudness`, in LUFS, from `npm run loudness`). The engine multiplies the slider’s gain by `levelGain()`, which brings every sound to `TARGET_LOUDNESS` (−28 LUFS), less an optional `offset` for accents such as thunder or the cricket. The files stay untouched. A fast limiter after the sleep-timer fade catches peaks when quiet, crackly recordings are turned up.
+- **Themes.** Colours are tokens on `:root` (dark) and `:root[data-theme="light"]`. A tiny script in the page head (`THEME_BOOT_SCRIPT` in `lib/storage.ts`) sets `data-theme` before the first paint: the theme picked with the header button (`cozymix.theme`), or else the system’s. `ui/theme.ts` keeps it in step afterwards, follows the system while nothing is picked, and updates the browser’s theme colour.
 - **One engine per page**, kept on `globalThis.__cozymixEngine`, so hot reloads do not stack AudioContexts. The browser tests read its output level there too.
 
 ## Audio

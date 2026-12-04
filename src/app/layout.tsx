@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { asset } from "@/lib/base";
+import { THEME_BOOT_SCRIPT } from "@/lib/storage";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
 import "@/styles/app.css";
@@ -28,7 +29,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    // The head script sets data-theme before React loads, hence the warning off.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   );
