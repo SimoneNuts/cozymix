@@ -15,6 +15,7 @@ export type SoundId =
   | "crickets"
   | "fireplace"
   | "cafe"
+  | "typing"
   | "train"
   | "car"
   | "spaceship"
@@ -219,6 +220,22 @@ export const sounds: readonly Sound[] = [
     credit: freesound("Trainscough5407", 404478),
   },
   {
+    id: "typing",
+    kind: "loop",
+    file: "/audio/typing.mp3",
+    crossfade: 2,
+    hue: 140,
+    defaultVolume: 0.5,
+    loudness: 0,
+    credit: {
+      author: "Dustin_Davis",
+      license: "CC0 1.0",
+      url: "https://commons.wikimedia.org/wiki/File:399603_dustin-davis_typing.wav",
+      // A two-minute excerpt of a 13-minute recording; see SOUND_SOURCES.md.
+      modified: true,
+    },
+  },
+  {
     id: "train",
     kind: "loop",
     file: "/audio/train.mp3",
@@ -371,7 +388,7 @@ export const scenes: readonly Scene[] = [
   { id: "cafe", levels: { cafe: 0.6, rain: 0.35 } },
   { id: "night-train", levels: { train: 0.6, rain: 0.35 } },
   { id: "seaside", levels: { waves: 0.6, wind: 0.3 } },
-  { id: "focus", levels: { brown: 0.55, rain: 0.35 } },
+  { id: "focus", levels: { typing: 0.55, brown: 0.4, rain: 0.3 } },
   { id: "night-drive", levels: { car: 0.6, rain: 0.4 } },
   { id: "deep-space", levels: { spaceship: 0.6, brown: 0.35 } },
   { id: "forest-dawn", levels: { birds: 0.5, stream: 0.45, wind: 0.3 } },

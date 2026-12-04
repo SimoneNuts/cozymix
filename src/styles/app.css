@@ -303,13 +303,7 @@
   gap: 10px;
 }
 
-/*
- * 17 pads in 2, 3 or 6 columns: each count leaves one pad alone in the last
- * row but one place short, so the last pad is two columns wide everywhere.
- */
-.pads > li:last-child {
-  grid-column: span 2;
-}
+/* 18 pads fill every row in 2, 3 or 6 columns. */
 
 .pad {
   --fill-color: hsl(var(--hue) 75% var(--tint-fill));
