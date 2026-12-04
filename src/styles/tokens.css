@@ -21,6 +21,8 @@
   --danger: #ff9d9d;
   --track: rgb(255 255 255 / 0.12);
   --shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  /* A short, soft edge above the player, not a smudge over the pads. */
+  --dock-shadow: 0 -6px 18px rgb(0 0 0 / 0.16);
 
   /* Each sound tints its pad with its own hue at these lightness levels. */
   --tint-fill: 68%;
@@ -64,6 +66,7 @@
   --danger: #b3261e;
   --track: rgb(60 40 20 / 0.14);
   --shadow: 0 10px 30px rgb(80 50 20 / 0.12);
+  --dock-shadow: 0 -4px 14px rgb(80 50 20 / 0.06);
 
   --tint-fill: 42%;
   --tint-surface: 14%;
