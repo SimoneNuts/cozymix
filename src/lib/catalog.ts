@@ -226,7 +226,8 @@ export const sounds: readonly Sound[] = [
     crossfade: 2,
     hue: 140,
     defaultVolume: 0.5,
-    loudness: 0,
+    loudness: -43.8,
+    offset: -4,
     credit: {
       author: "Dustin_Davis",
       license: "CC0 1.0",
@@ -352,7 +353,7 @@ export function isSoundId(id: string): id is SoundId {
  * Size of every recording together, in megabytes (10^6 bytes), as shown on
  * the "Download all sounds" button. A unit test checks it against the files.
  */
-export const AUDIO_MEGABYTES = 21;
+export const AUDIO_MEGABYTES = 23;
 
 /** Files to keep for offline use. Generated sounds need none. */
 export const audioFiles: readonly string[] = sounds.flatMap((sound) =>
