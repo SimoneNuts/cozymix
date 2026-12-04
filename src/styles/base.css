@@ -7,6 +7,12 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /*
+   * Scroll anchoring followed the sections as they rise in at start, so a
+   * reload landed 16 px below where you were. Nothing above the fold grows
+   * on its own, so the page needs no anchoring.
+   */
+  overflow-anchor: none;
 }
 
 body {

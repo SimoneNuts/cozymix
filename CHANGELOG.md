@@ -27,6 +27,7 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and 
 - **The title clears the iPhone status bar.** iOS blurs a band just below the status bar, which grazed the app name; the header now leaves room for it on phones with a status bar over the page.
 - **Play and Pause no longer flip the background.** The glows faded in from scratch and their drift jumped back to the start on every press; now they fade out over a second and a half on Pause, hold still where they are, and drift on from there on Play. The Play button's halo eases away instead of vanishing, and its play and pause icons turn into each other.
 - **Smoother on slow phones.** The level meters on pads animate without relaying out the page every frame, and the Play button's level loop stops once it is quiet instead of running forever.
+- **Reloading keeps your place.** The page came back 16 px lower after every reload on desktop, because the browser's scroll anchoring followed the sections as they rose in.
 - **No more smudge above the player.** The player's shadow was a dark 32 px blur over the pads, which looked dirty in the light theme; it is now a short, soft edge, lighter in the light theme.
 
 ### Removed

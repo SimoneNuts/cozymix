@@ -115,3 +115,16 @@ test("without Web Audio, a clear message and controls that still work", async ({
   await page.getByRole("button", { name: "Turn everything off" }).click();
   await expect(page.locator(".pad-toggle[aria-pressed=true]")).toHaveCount(0);
 });
+
+test("reloading keeps the page exactly where it was", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await openApp(page, "./", { audio: false });
+  for (const y of [0, 400]) {
+    await page.evaluate((top) => window.scrollTo(0, top), y);
+    await page.waitForTimeout(200);
+    await page.reload();
+    // Wait until the sections have risen into place.
+    await page.waitForTimeout(900);
+    expect(await page.evaluate(() => window.scrollY), `from ${y}`).toBe(y);
+  }
+});
