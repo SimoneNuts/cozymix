@@ -16,7 +16,9 @@ export type SoundId =
   | "fireplace"
   | "cafe"
   | "train"
-  | "nebulizer"
+  | "car"
+  | "spaceship"
+  | "heater"
   | "fan"
   | "mill"
   | "hood"
@@ -26,7 +28,13 @@ export type Generator = "brown";
 
 export type Credit = {
   author: string;
-  license: "CC0 1.0" | "CC BY 3.0" | "CC BY 4.0" | "CC BY-SA 4.0" | "MIT";
+  license:
+    | "CC0 1.0"
+    | "CC BY 3.0"
+    | "CC BY 4.0"
+    | "CC BY-SA 4.0"
+    | "Pixabay Content License"
+    | "MIT";
   url?: string;
   /** Link to the license text, for licenses that require one. */
   licenseUrl?: string;
@@ -199,13 +207,38 @@ export const sounds: readonly Sound[] = [
     credit: freesound("Throndronis", 799526),
   },
   {
-    id: "nebulizer",
+    id: "car",
     kind: "loop",
-    file: "/audio/nebulizer.mp3",
-    crossfade: 1,
-    hue: 150,
-    defaultVolume: 0.4,
-    credit: original,
+    file: "/audio/car-ride.mp3",
+    crossfade: 2,
+    hue: 200,
+    defaultVolume: 0.55,
+    credit: freesound("priesjensen", 495795),
+  },
+  {
+    id: "spaceship",
+    kind: "loop",
+    file: "/audio/spaceship.mp3",
+    crossfade: 4,
+    hue: 275,
+    defaultVolume: 0.3,
+    credit: freesound("nick121087", 234316),
+  },
+  {
+    id: "heater",
+    kind: "loop",
+    file: "/audio/heater.mp3",
+    crossfade: 3,
+    hue: 12,
+    defaultVolume: 0.45,
+    credit: {
+      author: "u_sqbdol9i82 / Pixabay",
+      license: "Pixabay Content License",
+      url: "https://pixabay.com/sound-effects/film-special-effects-fan-noise-to-fall-asleep-573497/",
+      licenseUrl: "https://pixabay.com/service/license-summary/",
+      // A 90-second excerpt of a 10-minute recording; see SOUND_SOURCES.md.
+      modified: true,
+    },
   },
   {
     id: "fan",
@@ -260,7 +293,7 @@ export function isSoundId(id: string): id is SoundId {
  * Size of every recording together, in megabytes (10^6 bytes), as shown on
  * the "Download all sounds" button. A unit test checks it against the files.
  */
-export const AUDIO_MEGABYTES = 19;
+export const AUDIO_MEGABYTES = 21;
 
 /** Files to keep for offline use. Generated sounds need none. */
 export const audioFiles: readonly string[] = sounds.flatMap((sound) =>
@@ -275,8 +308,11 @@ export type SceneId =
   | "night-train"
   | "seaside"
   | "focus"
-  | "nebulizer"
-  | "fan-night";
+  | "night-drive"
+  | "deep-space"
+  | "forest-dawn"
+  | "summer-night"
+  | "winter-night";
 
 export type Scene = {
   id: SceneId;
@@ -292,6 +328,9 @@ export const scenes: readonly Scene[] = [
   { id: "night-train", levels: { train: 0.6, rain: 0.3 } },
   { id: "seaside", levels: { waves: 0.65, wind: 0.2 } },
   { id: "focus", levels: { brown: 0.5, rain: 0.2 } },
-  { id: "nebulizer", levels: { nebulizer: 0.55, rain: 0.2 } },
-  { id: "fan-night", levels: { fan: 0.5, brown: 0.2 } },
+  { id: "night-drive", levels: { car: 0.6, rain: 0.35 } },
+  { id: "deep-space", levels: { spaceship: 0.45, brown: 0.2 } },
+  { id: "forest-dawn", levels: { birds: 0.45, stream: 0.4, wind: 0.15 } },
+  { id: "summer-night", levels: { fan: 0.45, crickets: 0.3 } },
+  { id: "winter-night", levels: { heater: 0.5, wind: 0.25, rain: 0.15 } },
 ];

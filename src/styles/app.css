@@ -303,9 +303,12 @@
   gap: 10px;
 }
 
-/* An odd number of pads in two columns: the last one takes the whole row. */
-.pads > li:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
+/*
+ * 17 pads in 2, 3 or 6 columns: each count leaves one pad alone in the last
+ * row but one place short, so the last pad is two columns wide everywhere.
+ */
+.pads > li:last-child {
+  grid-column: span 2;
 }
 
 .pad {
@@ -1010,13 +1013,9 @@
 /* ───────────── Wider screens ───────────── */
 
 @media (min-width: 640px) {
-  /* 3 columns up to 1199 px, then 5: with 15 sounds every row is full. */
+  /* 3 columns up to 1199 px, then 6. */
   .pads {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .pads > li:last-child:nth-child(odd) {
-    grid-column: auto;
   }
 
   .scene {
@@ -1029,7 +1028,7 @@
     gap: 14px;
   }
 
-  /* 9 scenes: three full rows. */
+  /* 12 scenes: four full rows. */
   .scenes {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1064,7 +1063,7 @@
 
 @media (min-width: 1200px) {
   .pads {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 
