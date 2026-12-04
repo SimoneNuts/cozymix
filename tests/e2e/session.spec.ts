@@ -161,3 +161,29 @@ test("the header and the player are glass over the page", async ({ page }) => {
   const box = await header.boundingBox();
   expect(box?.y).toBe(0);
 });
+
+test("the glass stays frosted while the theme switches", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openApp(page, "./", { audio: false });
+  const hasViewTransitions = await page.evaluate(() => "startViewTransition" in document);
+  test.skip(!hasViewTransitions, "Without view transitions the theme cross-fades the live page.");
+  const dockAlpha = () =>
+    page.locator(".dock").evaluate((el) => {
+      const match = /rgba?\(([^)]+)\)/.exec(getComputedStyle(el).backgroundColor);
+      const parts = match ? match[1].split(",") : [];
+      return parts.length === 4 ? Number(parts[3]) : 1;
+    });
+  expect(await dockAlpha()).toBeLessThan(0.9);
+
+  // Snapshots of the page leave out backdrop blur in Safari, so the bars are
+  // solid while the switch is on screen, then turn back into glass.
+  await page.evaluate(() => {
+    (document.querySelector(".theme-button") as HTMLElement).click();
+    (window as unknown as { switching: boolean }).switching =
+      document.documentElement.dataset.themeSwitch !== undefined;
+  });
+  expect(await page.evaluate(() => (window as unknown as { switching: boolean }).switching)).toBe(true);
+  expect(await dockAlpha()).toBe(1);
+  await expect(page.locator("html")).not.toHaveAttribute("data-theme-switch");
+  await expect.poll(dockAlpha).toBeLessThan(0.9);
+});
