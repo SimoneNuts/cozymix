@@ -33,6 +33,14 @@
   --gutter: 16px;
   --dock-height: 132px;
 
+  /* Motion. Things leave fast and arrive with a soft settle. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: linear(0, 0.2 6%, 0.58 15%, 0.88 25%, 1.03 35%, 1.06 43%, 1.04 53%, 1.01 67%, 1);
+  --dur-fast: 160ms;
+  --dur: 280ms;
+  --dur-slow: 480ms;
+
   --font-ui: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI Variable Text", "Segoe UI", system-ui,
     sans-serif;
   --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;

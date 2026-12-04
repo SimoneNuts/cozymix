@@ -91,6 +91,20 @@
   font-weight: 700;
   font-size: 0.85rem;
   letter-spacing: 0.06em;
+  transition:
+    transform var(--dur) var(--ease-spring),
+    background var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+
+.lang-button:hover {
+  border-color: var(--muted);
+}
+
+.lang-button:active,
+.icon-button:active:not(:disabled) {
+  transform: scale(0.92);
+  transition-duration: var(--dur-fast);
 }
 
 .icon-button {
@@ -103,7 +117,27 @@
   background: transparent;
   color: var(--text);
   flex: none;
-  transition: background 0.2s;
+  transition:
+    background var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-spring);
+}
+
+/* Both icons are drawn; the one for the current theme turns into view. */
+.theme-button {
+  position: relative;
+}
+
+.theme-button .icon {
+  grid-area: 1 / 1;
+  transition:
+    transform var(--dur-slow) var(--ease-spring),
+    opacity var(--dur) var(--ease-out);
+}
+
+.theme-button[data-theme-icon="dark"] .icon:last-child,
+.theme-button[data-theme-icon="light"] .icon:first-child {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
 }
 
 .icon-button:hover:not(:disabled) {
@@ -143,7 +177,8 @@
     transparent 62%
   );
   opacity: 0.55;
-  transition: opacity 1.2s ease;
+  transition: opacity 1.2s var(--ease-in-out);
+  animation: glow-in 1.4s var(--ease-out) both;
 }
 
 .glow[data-slot="0"] {
@@ -168,12 +203,14 @@
 
 .app[data-playing] .glow {
   opacity: 1;
-  animation: drift 18s ease-in-out infinite alternate;
+  animation:
+    glow-in 1.4s var(--ease-out) both,
+    drift 18s ease-in-out infinite alternate;
 }
 
 .app[data-playing] .glow:nth-child(2n) {
-  animation-duration: 23s;
-  animation-direction: alternate-reverse;
+  animation-duration: 1.4s, 23s;
+  animation-direction: normal, alternate-reverse;
 }
 
 /* ───────────── Sections ───────────── */
@@ -262,21 +299,36 @@
     radial-gradient(60% 80% at 100% 0%, hsl(var(--h3) 70% 50% / 0.2), transparent 70%),
     var(--surface);
   transition:
-    transform 0.2s ease,
-    border-color 0.2s;
+    transform var(--dur) var(--ease-spring),
+    border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
 }
 
-.scene:hover {
-  border-color: var(--line-strong);
+@media (hover: hover) {
+  .scene:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
 }
 
 .scene:active {
   transform: scale(0.97);
+  transition-duration: var(--dur-fast);
 }
 
 .scene[aria-pressed="true"] {
   border-color: var(--accent);
   box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.scene .mini-icons .icon {
+  transition: transform var(--dur-slow) var(--ease-spring);
+}
+
+.scene[aria-pressed="true"] .mini-icons .icon {
+  color: var(--text);
+  transform: translateY(-1px) scale(1.08);
 }
 
 .scene-name {
@@ -314,9 +366,16 @@
   border: 1px solid var(--line);
   background: var(--surface);
   transition:
-    background 0.35s ease,
-    border-color 0.35s ease,
-    box-shadow 0.35s ease;
+    background var(--dur-slow) var(--ease-out),
+    border-color var(--dur-slow) var(--ease-out),
+    box-shadow var(--dur-slow) var(--ease-out),
+    transform var(--dur) var(--ease-spring);
+}
+
+/* A press sinks the whole pad a little, then it springs back. */
+.pad:has(.pad-toggle:active) {
+  transform: scale(0.975);
+  transition-duration: var(--dur-slow), var(--dur-slow), var(--dur-slow), var(--dur-fast);
 }
 
 .pad:not([data-state="off"]) {
@@ -354,13 +413,15 @@
   background: var(--surface-2);
   color: var(--muted);
   transition:
-    background 0.35s,
-    color 0.35s;
+    background var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
 }
 
+/* Turning a sound on makes its icon pop once. */
 .pad:not([data-state="off"]) .pad-icon {
   background: var(--fill-color);
   color: var(--bg-deep);
+  animation: pop var(--dur-slow) var(--ease-spring);
 }
 
 .pad-text {
@@ -394,7 +455,11 @@
   align-items: flex-end;
   gap: 3px;
   opacity: 0;
-  transition: opacity 0.3s;
+  transform: scaleY(0.4);
+  transform-origin: bottom;
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur-slow) var(--ease-spring);
 }
 
 .pad-meter i {
@@ -407,6 +472,7 @@
 .pad[data-state="paused"] .pad-meter,
 .pad[data-state="playing"] .pad-meter {
   opacity: 1;
+  transform: none;
 }
 
 .pad[data-state="playing"] .pad-meter i {
@@ -621,7 +687,10 @@
   box-shadow:
     0 0 0 calc(var(--level) * 12px) color-mix(in oklab, var(--accent) 30%, transparent),
     0 6px 18px color-mix(in oklab, var(--accent) 35%, transparent);
-  transition: transform 0.15s ease;
+  transition:
+    transform var(--dur) var(--ease-spring),
+    box-shadow 0.12s linear,
+    background var(--dur) var(--ease-out);
 }
 
 .play .icon {
@@ -630,7 +699,8 @@
 }
 
 .play:active:not(:disabled) {
-  transform: scale(0.94);
+  transform: scale(0.92);
+  transition-duration: var(--dur-fast), 0.12s, var(--dur);
 }
 
 .play:disabled {
@@ -733,13 +803,47 @@
   box-shadow: var(--shadow);
 }
 
+/*
+ * Sheets slide up and settle, and slide away again on close. Browsers without
+ * @starting-style or allow-discrete just show and hide them.
+ */
+.sheet {
+  --sheet-from: translateY(100%);
+  transform: var(--sheet-from);
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    overlay var(--dur-slow) allow-discrete,
+    display var(--dur-slow) allow-discrete;
+}
+
 .sheet[open] {
-  animation: rise 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: none;
+}
+
+@starting-style {
+  .sheet[open] {
+    transform: var(--sheet-from);
+  }
 }
 
 .sheet::backdrop {
   background: rgb(8 6 16 / 0.55);
   backdrop-filter: blur(3px);
+  opacity: 0;
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    overlay var(--dur-slow) allow-discrete,
+    display var(--dur-slow) allow-discrete;
+}
+
+.sheet[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .sheet[open]::backdrop {
+    opacity: 0;
+  }
 }
 
 .sheet-body {
@@ -982,7 +1086,7 @@
   background: var(--text);
   color: var(--bg);
   box-shadow: var(--shadow);
-  animation: rise 0.25s ease;
+  animation: toast-in var(--dur-slow) var(--ease-spring);
 }
 
 .toast .icon-button {
@@ -1044,10 +1148,28 @@
     grid-template-areas: "play info timer master actions";
   }
 
+  /* Centred on wide screens: it grows in from slightly smaller, fading. */
   .sheet {
+    --sheet-from: translateY(12px) scale(0.96);
     width: min(540px, calc(100% - 32px));
     margin: auto;
     border-radius: var(--radius-l);
+    opacity: 0;
+    transition:
+      transform var(--dur-slow) var(--ease-spring),
+      opacity var(--dur) var(--ease-out),
+      overlay var(--dur-slow) allow-discrete,
+      display var(--dur-slow) allow-discrete;
+  }
+
+  .sheet[open] {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .sheet[open] {
+      opacity: 0;
+    }
   }
 
   .sheet-body {
@@ -1090,6 +1212,64 @@
   50% {
     opacity: 0.55;
   }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.82);
+  }
+}
+
+@keyframes glow-in {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateY(18px) scale(0.96);
+    opacity: 0;
+  }
+}
+
+/* The page settles in once, section after section, when the app starts. */
+.main > *,
+.header,
+.dock {
+  animation: rise var(--dur-slow) var(--ease-out) both;
+}
+
+.main > :nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.main > :nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.main > :nth-child(4) {
+  animation-delay: 180ms;
+}
+
+/* Colours glide to the new theme where view transitions are missing. */
+[data-theme-fade],
+[data-theme-fade] *,
+[data-theme-fade] *::before,
+[data-theme-fade] *::after {
+  transition:
+    background-color 450ms var(--ease-in-out),
+    color 450ms var(--ease-in-out),
+    border-color 450ms var(--ease-in-out),
+    box-shadow 450ms var(--ease-in-out) !important;
+}
+
+/* The view transition is a clip-path reveal driven from ui/theme.ts. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @keyframes rise {
