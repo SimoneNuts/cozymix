@@ -7,20 +7,34 @@ import { useLocale } from "./locale";
 import { Slider } from "./slider";
 import { engine, useStore } from "./store";
 
-/** Makes the Play button glow with the real output level while sound plays. */
+/**
+ * Makes the Play button glow with the real output level while sound plays.
+ * On pause the glow eases away instead of vanishing, then the loop stops.
+ */
 function useLevelGlow(playing: boolean) {
   const ref = useRef<HTMLButtonElement>(null);
+  const smooth = useRef(0);
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
-    node.style.setProperty("--level", "0");
-    if (!playing || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      smooth.current = 0;
+      node.style.setProperty("--level", "0");
+      return;
+    }
     let frame = 0;
-    let smooth = 0;
+    let shown = "";
     const tick = () => {
-      smooth = smooth * 0.85 + Math.min(1, engine.level() * 5) * 0.15;
-      node.style.setProperty("--level", smooth.toFixed(3));
-      frame = requestAnimationFrame(tick);
+      const target = playing ? Math.min(1, engine.level() * 5) : 0;
+      // Rise quickly with the sound, fall slowly after it.
+      const rate = target > smooth.current ? 0.15 : playing ? 0.1 : 0.06;
+      smooth.current += (target - smooth.current) * rate;
+      const settled = !playing && smooth.current < 0.002;
+      if (settled) smooth.current = 0;
+      const value = smooth.current.toFixed(3);
+      // Only touch the style when the value moves, to spare style work.
+      if (value !== shown) node.style.setProperty("--level", (shown = value));
+      if (!settled) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
@@ -47,11 +61,13 @@ export function Dock({ onTimer, onSave }: { onTimer: () => void; onSave: () => v
           ref={glow}
           type="button"
           className="play"
+          data-playing={store.playing || undefined}
           aria-label={store.playing ? t.player.pause : t.player.play}
           disabled={!count}
           onClick={store.togglePlay}
         >
-          <Icon name={store.playing ? "pause" : "play"} />
+          <Icon name="play" />
+          <Icon name="pause" />
         </button>
         <div className="dock-info">
           <strong className="dock-title" id="mix-title">

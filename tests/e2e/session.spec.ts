@@ -115,3 +115,49 @@ test("without Web Audio, a clear message and controls that still work", async ({
   await page.getByRole("button", { name: "Turn everything off" }).click();
   await expect(page.locator(".pad-toggle[aria-pressed=true]")).toHaveCount(0);
 });
+
+test("reloading keeps the page exactly where it was", async ({ page, browserName }) => {
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await openApp(page, "./", { audio: false });
+  // On a slow device the app starts after the browser restores the scroll,
+  // while the page is still a short splash. Slow Chromium down to show it.
+  if (browserName === "chromium") {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: 8 });
+  }
+  for (const y of [0, 400]) {
+    await page.evaluate((top) => window.scrollTo(0, top), y);
+    await page.waitForTimeout(200);
+    await page.reload();
+    // Wait until the app has started and the sections have risen into place.
+    await expect(page.locator(".pad").first()).toBeVisible();
+    await page.waitForTimeout(1200);
+    expect(await page.evaluate(() => window.scrollY), `from ${y}`).toBe(y);
+  }
+});
+
+test("the header and the player are glass over the page", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openApp(page, "./", { audio: false });
+  const header = page.locator(".header");
+  const glass = () => header.evaluate((el) => Number(getComputedStyle(el, "::before").opacity));
+  // Nothing stays animated on them, or the browser would not blur behind them.
+  await expect
+    .poll(() => page.evaluate(() => document.querySelector(".header")!.getAnimations().length))
+    .toBe(0);
+  for (const selector of [".dock", ".header"]) {
+    const filter = await page
+      .locator(selector)
+      .evaluate((el, pseudo) => getComputedStyle(el, pseudo).backdropFilter, selector === ".header" ? "::before" : null);
+    expect(filter, selector).toContain("blur");
+  }
+  // At the top the header is clear where scroll-driven animations exist;
+  // once the page scrolls it turns to glass everywhere.
+  if (await page.evaluate(() => CSS.supports("animation-timeline: scroll()"))) {
+    expect(await glass()).toBeLessThan(0.1);
+  }
+  await page.evaluate(() => window.scrollTo(0, 300));
+  await expect.poll(glass).toBeGreaterThan(0.9);
+  const box = await header.boundingBox();
+  expect(box?.y).toBe(0);
+});

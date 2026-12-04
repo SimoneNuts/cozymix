@@ -6,6 +6,7 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and 
 
 ### Added
 
+- **Glass.** The player, the sheets and the header are now frosted glass: the ambient glows and the pads show through them, blurred. The header stays at the top and turns to glass as soon as you scroll; at the top of the page it is clear. Pads stay solid so their text keeps its contrast, and browsers without blur get solid bars.
 - **Car ride**: the inside of a car on Danish roads, by priesjensen (CC0, via Freesound).
 - **Spaceship**: a low, rumbling spaceship interior, by nick121087 (CC0, via Freesound).
 - **Smoother motion everywhere.** Switching theme grows the new colours as a circle from the button (or cross-fades them in browsers without view transitions), instead of flipping at once. Sheets slide in and out, pads and scenes sink on press and spring back, a sound's icon pops when it turns on, the toast settles in, the background glows fade in, and the page settles in at start. Everything stays still with reduced motion.
@@ -25,6 +26,9 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and 
 
 - **On phones, tapped buttons no longer stay highlighted.** Hover styles now apply only where there is a mouse; iOS kept them on the last button tapped, such as the theme button.
 - **The title clears the iPhone status bar.** iOS blurs a band just below the status bar, which grazed the app name; the header now leaves room for it on phones with a status bar over the page.
+- **Play and Pause no longer flip the background.** The glows faded in from scratch and their drift jumped back to the start on every press; now they fade out over a second and a half on Pause, hold still where they are, and drift on from there on Play. The Play button's halo eases away instead of vanishing, and its play and pause icons turn into each other.
+- **Smoother on slow phones.** The level meters on pads animate without relaying out the page every frame, and the Play button's level loop stops once it is quiet instead of running forever.
+- **Reloading keeps your place.** The page came back 16 px lower after every reload on desktop, because the browser's scroll anchoring followed the sections as they rose in. On slow devices it could also jump back to the top, because the browser restored the position while the page was still a short splash; the app now restores it itself once it has rendered.
 - **No more smudge above the player.** The player's shadow was a dark 32 px blur over the pads, which looked dirty in the light theme; it is now a short, soft edge, lighter in the light theme.
 
 ### Removed
