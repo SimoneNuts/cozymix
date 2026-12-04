@@ -112,13 +112,17 @@ function Header({ onInfo }: { onInfo: () => void }) {
         >
           {locale === "en" ? "IT" : "EN"}
         </button>
+        {/* The icon shows the theme you are in; the name says what a press does. */}
         <button
           type="button"
-          className="icon-button"
+          className="icon-button theme-button"
+          data-theme-icon={theme}
           aria-label={theme === "dark" ? t.app.toLight : t.app.toDark}
-          onClick={toggle}
+          title={theme === "dark" ? t.app.toLight : t.app.toDark}
+          onClick={(event) => toggle(event.currentTarget)}
         >
-          <Icon name={theme === "dark" ? "sun" : "moon"} />
+          <Icon name="moon" />
+          <Icon name="sun" />
         </button>
         <button type="button" className="icon-button" aria-label={t.app.menu} onClick={onInfo}>
           <Icon name="info" />

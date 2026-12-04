@@ -83,17 +83,22 @@ test("the theme follows the system until one is picked, and is remembered", asyn
   await expect(html).toHaveAttribute("data-theme", "dark");
   const dark = await background();
 
+  // The icon shows the current theme (a moon at night); the name says what a press does.
+  await expect(page.locator(".theme-button")).toHaveAttribute("data-theme-icon", "dark");
   await page.getByRole("button", { name: "Switch to light theme" }).click();
   await expect(html).toHaveAttribute("data-theme", "light");
+  await expect(page.locator(".theme-button")).toHaveAttribute("data-theme-icon", "light");
   await expect.poll(background).not.toBe(dark);
   await expect(page.getByRole("button", { name: "Switch to dark theme" })).toBeVisible();
 
   // The pick wins over the system, from the first paint after a reload.
   await page.reload();
   await expect(html).toHaveAttribute("data-theme", "light");
-  await page.emulateMedia({ colorScheme: "light" });
+  // With reduced motion the switch is immediate: no transition, no fade.
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
   await page.getByRole("button", { name: "Switch to dark theme" }).click();
-  await expect(html).toHaveAttribute("data-theme", "dark");
+  expect(await html.getAttribute("data-theme")).toBe("dark");
+  expect(await html.getAttribute("data-theme-fade")).toBeNull();
   expect(problems).toEqual([]);
   await context.close();
 });

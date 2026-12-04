@@ -8,6 +8,7 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and 
 
 - **Car ride**: the inside of a car on Danish roads, by priesjensen (CC0, via Freesound).
 - **Spaceship**: a low, rumbling spaceship interior, by nick121087 (CC0, via Freesound).
+- **Smoother motion everywhere.** Switching theme grows the new colours as a circle from the button (or cross-fades them in browsers without view transitions), instead of flipping at once. Sheets slide in and out, pads and scenes sink on press and spring back, a sound's icon pops when it turns on, the toast settles in, the background glows fade in, and the page settles in at start. Everything stays still with reduced motion.
 - **Light and dark theme button** in the header. CozyMix follows the system until you pick one, then remembers it, with no flash of the wrong theme on the next visit.
 - **Typing**: someone typing on a computer keyboard, by Dustin Davis (CC0, via Wikimedia Commons from Freesound), two minutes picked from a 13-minute recording. *Deep focus* now starts with it.
 - **Heater**: 90 seconds of steady warm-air noise from a 10-minute recording by u_sqbdol9i82 on Pixabay (Pixabay Content License).
@@ -15,6 +16,7 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and 
 
 ### Changed
 
+- **The theme button shows the theme you are in**: a moon in the dark theme, a sun in the light one, turning into each other. Its label still says what a press does.
 - **Every sound at the same level.** Recordings differed by up to 26 dB, so rain, the stream or the fire got lost next to the train or the cricket. Each sound now records its measured loudness and the player brings them all to the same level, leaving thunder, birdsong, the cricket and the fire a little lower as accents. The files are unchanged. Every sound starts at 50%, the scenes were rebalanced, and a limiter keeps loud moments from distorting. `npm run loudness` re-measures every sound.
 - **Summer night** replaces *Fan night*: the mine fan with the cricket. In Italian the mine fan is now called *Ventilatore*.
 - **Full rows with 18 sounds.** Pads use 2, 3 or 6 columns. Scenes form four rows of three on wide screens.
