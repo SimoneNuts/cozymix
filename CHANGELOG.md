@@ -24,6 +24,7 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and 
 ### Fixed
 
 - **On phones, tapped buttons no longer stay highlighted.** Hover styles now apply only where there is a mouse; iOS kept them on the last button tapped, such as the theme button.
+- **The title clears the iPhone status bar.** iOS blurs a band just below the status bar, which grazed the app name; the header now leaves room for it on phones with a status bar over the page.
 - **No more smudge above the player.** The player's shadow was a dark 32 px blur over the pads, which looked dirty in the light theme; it is now a short, soft edge, lighter in the light theme.
 
 ### Removed
