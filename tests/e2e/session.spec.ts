@@ -128,3 +128,29 @@ test("reloading keeps the page exactly where it was", async ({ page }) => {
     expect(await page.evaluate(() => window.scrollY), `from ${y}`).toBe(y);
   }
 });
+
+test("the header and the player are glass over the page", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openApp(page, "./", { audio: false });
+  const header = page.locator(".header");
+  const glass = () => header.evaluate((el) => Number(getComputedStyle(el, "::before").opacity));
+  // Nothing stays animated on them, or the browser would not blur behind them.
+  await expect
+    .poll(() => page.evaluate(() => document.querySelector(".header")!.getAnimations().length))
+    .toBe(0);
+  for (const selector of [".dock", ".header"]) {
+    const filter = await page
+      .locator(selector)
+      .evaluate((el, pseudo) => getComputedStyle(el, pseudo).backdropFilter, selector === ".header" ? "::before" : null);
+    expect(filter, selector).toContain("blur");
+  }
+  // At the top the header is clear where scroll-driven animations exist;
+  // once the page scrolls it turns to glass everywhere.
+  if (await page.evaluate(() => CSS.supports("animation-timeline: scroll()"))) {
+    expect(await glass()).toBeLessThan(0.1);
+  }
+  await page.evaluate(() => window.scrollTo(0, 300));
+  await expect.poll(glass).toBeGreaterThan(0.9);
+  const box = await header.boundingBox();
+  expect(box?.y).toBe(0);
+});

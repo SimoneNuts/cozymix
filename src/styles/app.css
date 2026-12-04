@@ -27,20 +27,63 @@
   gap: 28px;
 }
 
+/*
+ * The header stays at the top and turns to glass as the page scrolls under
+ * it. It spans the window so the glass does; its padding keeps the content
+ * in the same 1120px column as the rest of the page.
+ */
 .header {
-  max-width: 1120px;
-  margin: 0 auto;
+  position: sticky;
+  top: 0;
+  z-index: 5;
   /*
    * Under a phone's status bar, iOS blurs a band that reaches a little below
    * it. Where there is such a bar (a top inset), leave 14px more so the
    * title clears that band; elsewhere the inset is 0 and nothing changes.
    */
-  padding: calc(14px + env(safe-area-inset-top) + min(env(safe-area-inset-top), 14px)) var(--gutter)
-    10px;
+  padding: calc(14px + env(safe-area-inset-top) + min(env(safe-area-inset-top), 14px))
+    max(var(--gutter), calc((100% - 1120px) / 2 + var(--gutter))) 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--glass);
+  border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+
+/*
+ * At the very top the header is clear; the glass fades in over the first
+ * 40px of scrolling. Browsers without scroll-driven animations always show it.
+ */
+@supports (animation-timeline: scroll()) {
+  .header::before {
+    animation: header-glass linear both;
+    animation-timeline: scroll();
+    animation-range: 0 40px;
+  }
+}
+
+@keyframes header-glass {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Without backdrop blur, translucent bars would show the pads sharply. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass: var(--surface);
+    --glass-strong: var(--surface);
+  }
 }
 
 .brand {
@@ -692,9 +735,11 @@
   inset: auto 0 0;
   z-index: 10;
   padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
-  background: var(--surface);
+  background: var(--glass);
   border-top: 1px solid var(--line);
-  box-shadow: var(--dock-shadow);
+  box-shadow: var(--glass-edge), var(--dock-shadow);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
 }
 
 .dock-inner {
@@ -846,9 +891,11 @@
   padding: 0;
   border: 0;
   border-radius: var(--radius-l) var(--radius-l) 0 0;
-  background: var(--surface);
+  background: var(--glass-strong);
   color: var(--text);
-  box-shadow: var(--shadow);
+  box-shadow: var(--glass-edge), var(--shadow);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
 }
 
 /*
@@ -875,8 +922,9 @@
 }
 
 .sheet::backdrop {
-  background: rgb(8 6 16 / 0.55);
-  backdrop-filter: blur(3px);
+  background: rgb(8 6 16 / 0.4);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   opacity: 0;
   transition:
     opacity var(--dur-slow) var(--ease-out),
@@ -1278,11 +1326,15 @@
   }
 }
 
-/* The page settles in once, section after section, when the app starts. */
+/*
+ * The page settles in once, section after section, when the app starts.
+ * Backwards fill only: an animation that stays applied would stop the glass
+ * of the header and the player from blurring what is behind it.
+ */
 .main > *,
 .header,
 .dock {
-  animation: rise var(--dur-slow) var(--ease-out) both;
+  animation: rise var(--dur-slow) var(--ease-out) backwards;
 }
 
 .main > :nth-child(2) {

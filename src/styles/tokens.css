@@ -23,6 +23,14 @@
   --shadow: 0 10px 30px rgb(0 0 0 / 0.35);
   /* A short, soft edge above the player, not a smudge over the pads. */
   --dock-shadow: 0 -6px 18px rgb(0 0 0 / 0.16);
+  /*
+   * Glass: the player, the header and the sheets let the ambient glows show
+   * through, blurred. Pads stay solid so their text keeps its contrast.
+   */
+  --glass: rgb(29 26 43 / 0.7);
+  --glass-strong: rgb(29 26 43 / 0.84);
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.07);
+  --glass-filter: saturate(1.6) blur(22px);
 
   /* Each sound tints its pad with its own hue at these lightness levels. */
   --tint-fill: 68%;
@@ -67,6 +75,10 @@
   --track: rgb(60 40 20 / 0.14);
   --shadow: 0 10px 30px rgb(80 50 20 / 0.12);
   --dock-shadow: 0 -4px 14px rgb(80 50 20 / 0.06);
+  --glass: rgb(255 250 243 / 0.7);
+  --glass-strong: rgb(255 250 243 / 0.86);
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.8);
+  --glass-filter: saturate(1.8) blur(22px);
 
   --tint-fill: 42%;
   --tint-surface: 14%;

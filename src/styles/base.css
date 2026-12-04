@@ -13,6 +13,9 @@ html {
    * on its own, so the page needs no anchoring.
    */
   overflow-anchor: none;
+  /* Keyboard focus and jumps stop clear of the sticky header and the player. */
+  scroll-padding-top: 96px;
+  scroll-padding-bottom: calc(var(--dock-height) + env(safe-area-inset-bottom));
 }
 
 body {

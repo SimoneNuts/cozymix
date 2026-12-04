@@ -6,6 +6,7 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and 
 
 ### Added
 
+- **Glass.** The player, the sheets and the header are now frosted glass: the ambient glows and the pads show through them, blurred. The header stays at the top and turns to glass as soon as you scroll; at the top of the page it is clear. Pads stay solid so their text keeps its contrast, and browsers without blur get solid bars.
 - **Car ride**: the inside of a car on Danish roads, by priesjensen (CC0, via Freesound).
 - **Spaceship**: a low, rumbling spaceship interior, by nick121087 (CC0, via Freesound).
 - **Smoother motion everywhere.** Switching theme grows the new colours as a circle from the button (or cross-fades them in browsers without view transitions), instead of flipping at once. Sheets slide in and out, pads and scenes sink on press and spring back, a sound's icon pops when it turns on, the toast settles in, the background glows fade in, and the page settles in at start. Everything stays still with reduced motion.
