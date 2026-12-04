@@ -116,15 +116,22 @@ test("without Web Audio, a clear message and controls that still work", async ({
   await expect(page.locator(".pad-toggle[aria-pressed=true]")).toHaveCount(0);
 });
 
-test("reloading keeps the page exactly where it was", async ({ page }) => {
+test("reloading keeps the page exactly where it was", async ({ page, browserName }) => {
   await page.setViewportSize({ width: 1440, height: 800 });
   await openApp(page, "./", { audio: false });
+  // On a slow device the app starts after the browser restores the scroll,
+  // while the page is still a short splash. Slow Chromium down to show it.
+  if (browserName === "chromium") {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: 8 });
+  }
   for (const y of [0, 400]) {
     await page.evaluate((top) => window.scrollTo(0, top), y);
     await page.waitForTimeout(200);
     await page.reload();
-    // Wait until the sections have risen into place.
-    await page.waitForTimeout(900);
+    // Wait until the app has started and the sections have risen into place.
+    await expect(page.locator(".pad").first()).toBeVisible();
+    await page.waitForTimeout(1200);
     expect(await page.evaluate(() => window.scrollY), `from ${y}`).toBe(y);
   }
 });

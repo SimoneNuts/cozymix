@@ -9,7 +9,7 @@ import { LocaleProvider, useLocale } from "./locale";
 import { SoundGrid } from "./pad";
 import { InfoSheet, SaveSheet, TimerSheet } from "./sheets";
 import { StoreProvider, useEngine, useStore } from "./store";
-import { useServiceWorker, useSessionIntegration } from "./system";
+import { useScrollRestore, useServiceWorker, useSessionIntegration } from "./system";
 import { useTheme } from "./theme";
 import { ToastProvider } from "./toast";
 
@@ -60,6 +60,7 @@ function Shell() {
   const close = () => setSheet(null);
   useServiceWorker();
   useSessionIntegration();
+  useScrollRestore();
 
   return (
     <div className="app" data-playing={store.playing || undefined}>

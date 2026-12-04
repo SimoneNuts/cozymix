@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
 import { OFFLINE_CACHE, asset } from "@/lib/base";
 import { audioFiles } from "@/lib/catalog";
 import { useLatest, useStore } from "./store";
@@ -237,4 +237,40 @@ export function useSessionIntegration() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [latest]);
+}
+
+const SCROLL_KEY = "cozymix.scroll.v1";
+
+/**
+ * Keeps your place across a reload or a return with Back. The page first
+ * shows a short splash, so the browser's own restoration often ran before
+ * the page was tall enough and landed at the top. The app saves the position
+ * when the page goes away and puts it back once it has rendered, before paint.
+ */
+export function useScrollRestore() {
+  useLayoutEffect(() => {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    const navigation = performance.getEntriesByType?.("navigation")[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    if (navigation?.type === "reload" || navigation?.type === "back_forward") {
+      let saved: string | null = null;
+      try {
+        saved = sessionStorage.getItem(SCROLL_KEY);
+      } catch {
+        // Storage can be off; then the page simply opens at the top.
+      }
+      const top = Number(saved);
+      if (Number.isFinite(top) && top > 0) window.scrollTo(0, top);
+    }
+    const save = () => {
+      try {
+        sessionStorage.setItem(SCROLL_KEY, String(Math.round(window.scrollY)));
+      } catch {
+        // Nothing to do without storage.
+      }
+    };
+    window.addEventListener("pagehide", save);
+    return () => window.removeEventListener("pagehide", save);
+  }, []);
 }
