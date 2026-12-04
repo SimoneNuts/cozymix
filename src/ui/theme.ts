@@ -63,7 +63,10 @@ export function useTheme(): { theme: Theme; toggle: (origin?: HTMLElement | null
       const x = box ? box.left + box.width / 2 : innerWidth / 2;
       const y = box ? box.top + box.height / 2 : 0;
       const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      // The glass is solid while the snapshots are on screen; see app.css.
+      root.dataset.themeSwitch = "";
       const transition = document.startViewTransition(apply);
+      void transition.finished.finally(() => delete root.dataset.themeSwitch);
       void transition.ready.then(() => {
         root.animate(
           { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },

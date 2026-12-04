@@ -61,6 +61,23 @@
 }
 
 /*
+ * Safari leaves backdrop blur out of view-transition snapshots, so during the
+ * theme switch the glass would turn clear for a moment and show the page
+ * sharp behind it. While the switch runs (data-theme-switch, set by
+ * ui/theme.ts) the bars are solid; afterwards they ease back to glass.
+ */
+.dock,
+.header::before {
+  transition: background-color var(--dur-slow) var(--ease-out);
+}
+
+[data-theme-switch] .dock,
+[data-theme-switch] .header::before {
+  background: var(--surface);
+  transition: none;
+}
+
+/*
  * At the very top the header is clear; the glass fades in over the first
  * 40px of scrolling. Browsers without scroll-driven animations always show it.
  */
