@@ -149,3 +149,33 @@ test("fromLevels ignores sounds at zero", () => {
   const mix = fromLevels({ rain: 0, wind: 0.4 }, emptyMix());
   assert.deepEqual(activeIds(mix), ["wind"]);
 });
+
+test("hover styles only apply where there is a mouse, so taps leave nothing highlighted", () => {
+  // iOS keeps :hover on whatever was tapped last, so a bare :hover rule makes
+  // buttons look stuck after a tap. Every :hover must sit in @media (hover: hover).
+  for (const file of ["src/styles/app.css", "src/styles/base.css"]) {
+    const css = readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    let depth = 0;
+    let hoverDepth: number | undefined;
+    let prelude = "";
+    for (const char of css) {
+      if (char === "{") {
+        const head = prelude.trim();
+        depth++;
+        if (hoverDepth === undefined && /^@media[^{]*\(hover:\s*hover\)/.test(head)) hoverDepth = depth;
+        if (head.includes(":hover")) {
+          assert.ok(hoverDepth !== undefined, `${file}: "${head}" is outside @media (hover: hover)`);
+        }
+        prelude = "";
+      } else if (char === "}") {
+        if (hoverDepth === depth) hoverDepth = undefined;
+        depth--;
+        prelude = "";
+      } else if (char === ";") {
+        prelude = "";
+      } else {
+        prelude += char;
+      }
+    }
+  }
+});

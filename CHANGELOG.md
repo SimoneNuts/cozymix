@@ -21,6 +21,11 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and 
 - **Summer night** replaces *Fan night*: the mine fan with the cricket. In Italian the mine fan is now called *Ventilatore*.
 - **Full rows with 18 sounds.** Pads use 2, 3 or 6 columns. Scenes form four rows of three on wide screens.
 
+### Fixed
+
+- **On phones, tapped buttons no longer stay highlighted.** Hover styles now apply only where there is a mouse; iOS kept them on the last button tapped, such as the theme button.
+- **No more smudge above the player.** The player's shadow was a dark 32 px blur over the pads, which looked dirty in the light theme; it is now a short, soft edge, lighter in the light theme.
+
 ### Removed
 
 - **Nebulizer**, and its scene *Nebulizer night*: the synthesized hum sounded artificial and was not relaxing. Saved mixes and shared links that used it still open, without it.

@@ -97,8 +97,22 @@
     border-color var(--dur) var(--ease-out);
 }
 
-.lang-button:hover {
-  border-color: var(--muted);
+/*
+ * Hover is for mice. On touch screens iOS keeps :hover on the last thing
+ * tapped, which would leave buttons looking stuck (a unit test checks this).
+ */
+@media (hover: hover) {
+  .lang-button:hover {
+    border-color: var(--muted);
+  }
+
+  .icon-button:hover:not(:disabled) {
+    background: var(--surface-2);
+  }
+
+  .toast .icon-button:hover {
+    background: color-mix(in oklab, var(--bg) 12%, transparent);
+  }
 }
 
 .lang-button:active,
@@ -138,10 +152,6 @@
 .theme-button[data-theme-icon="light"] .icon:first-child {
   opacity: 0;
   transform: rotate(-90deg) scale(0.4);
-}
-
-.icon-button:hover:not(:disabled) {
-  background: var(--surface-2);
 }
 
 .icon-button:disabled {
@@ -657,7 +667,7 @@
   padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
   background: var(--surface);
   border-top: 1px solid var(--line);
-  box-shadow: 0 -12px 32px rgb(0 0 0 / 0.18);
+  box-shadow: var(--dock-shadow);
 }
 
 .dock-inner {
@@ -1091,10 +1101,6 @@
 
 .toast .icon-button {
   color: var(--bg);
-}
-
-.toast .icon-button:hover {
-  background: color-mix(in oklab, var(--bg) 12%, transparent);
 }
 
 .toast-action {
