@@ -136,3 +136,45 @@ test("a failed download says so and can be retried", async ({ page }) => {
   await expect(pad(page, "train")).toHaveAttribute("data-state", "playing");
   await expectAudible(page);
 });
+
+test("play and pause ease the background instead of restarting it", async ({ page }) => {
+  await openApp(page);
+  await soundButton(page, "Rain").click();
+  const play = page.locator(".play");
+  await expect(play).toHaveAttribute("data-playing");
+  // Both icons stay in the button, so one can morph into the other.
+  await expect(play.locator(".icon")).toHaveCount(2);
+  const glow = page.locator(".glow").first();
+  await expect(glow).toHaveCSS("opacity", "1");
+  await glow.evaluate((el) => {
+    (window as unknown as { glowAnimations: Animation[] }).glowAnimations = el
+      .getAnimations()
+      .filter((a) => (a as CSSAnimation).animationName === "drift");
+  });
+
+  await page.getByRole("button", { name: "Pause" }).click();
+  await expect(play).not.toHaveAttribute("data-playing");
+  // The drift pauses where it is and the glow fades; nothing starts over.
+  await expect(glow).toHaveCSS("animation-play-state", "running, paused");
+  // Halfway through, the glow is dimming, neither lit nor already dim.
+  await page.waitForTimeout(800);
+  const opacity = Number(await glow.evaluate((el) => getComputedStyle(el).opacity));
+  expect(opacity).toBeGreaterThan(0.56);
+  expect(opacity).toBeLessThan(0.99);
+  const kept = await glow.evaluate((el) => {
+    const before = (window as unknown as { glowAnimations: Animation[] }).glowAnimations;
+    return before.length > 0 && before.every((a) => el.getAnimations().includes(a));
+  });
+  expect(kept).toBe(true);
+  expect(await glow.evaluate((el) => getComputedStyle(el).transitionProperty)).toContain("opacity");
+
+  await page.getByRole("button", { name: "Play" }).click();
+  await expect(play).toHaveAttribute("data-playing");
+  expect(
+    await glow.evaluate((el) =>
+      (window as unknown as { glowAnimations: Animation[] }).glowAnimations.every((a) =>
+        el.getAnimations().includes(a),
+      ),
+    ),
+  ).toBe(true);
+});
