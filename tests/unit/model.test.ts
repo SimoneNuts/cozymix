@@ -25,7 +25,10 @@ test("catalog ids are unique and every recording exists on disk", () => {
     assert.ok(sound.hue >= 0 && sound.hue < 360, sound.id);
     if (sound.credit.license !== "MIT") {
       // Licensed recordings link the page where the license was checked.
-      assert.match(sound.credit.url ?? "", /^https:\/\/(freesound\.org|commons\.wikimedia\.org)\//, sound.id);
+      assert.match(sound.credit.url ?? "", /^https:\/\/(freesound\.org|commons\.wikimedia\.org|pixabay\.com)\//, sound.id);
+    }
+    if (sound.credit.license === "Pixabay Content License") {
+      assert.equal(sound.credit.licenseUrl, "https://pixabay.com/service/license-summary/", sound.id);
     }
     if (sound.credit.license.startsWith("CC BY")) {
       // Attribution licenses must also link the license text.

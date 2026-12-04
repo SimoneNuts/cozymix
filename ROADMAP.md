@@ -24,6 +24,7 @@ Every new sound needs verified provenance in `SOUND_SOURCES.md` before anything 
 - [x] A stream
 - [ ] Typing and turning pages
 - [x] A fan (three: a mine fan, a paper mill and a cooker hood)
+- [x] A car ride, a spaceship and a heater
 
 ## 4. Maybe
 

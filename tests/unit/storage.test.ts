@@ -18,6 +18,16 @@ test("a stored mix round-trips", () => {
   assert.deepEqual(parseMix(serializeMix(mix)), mix);
 });
 
+test("a stored mix with the removed nebulizer opens without it", () => {
+  const raw = JSON.stringify({
+    master: 0.8,
+    tracks: { nebulizer: { on: true, volume: 0.55 }, rain: { on: true, volume: 0.2 } },
+  });
+  const mix = parseMix(raw);
+  assert.equal(mix.tracks.rain.volume, 0.2);
+  assert.equal("nebulizer" in mix.tracks, false);
+});
+
 test("unreadable or hostile stored mixes fall back to defaults", () => {
   for (const raw of [null, "", "{", "null", "[]", '"x"', "42"]) {
     assert.deepEqual(parseMix(raw), emptyMix(), String(raw));
@@ -81,6 +91,8 @@ test("share links skip unknown or malformed entries and clamp levels", () => {
     levels: { brown: 0.5, rain: 0.2 },
     skipped: 1,
   });
+  // So was the nebulizer.
+  assert.deepEqual(decodeShare("#mix=nebulizer.55,rain.20"), { levels: { rain: 0.2 }, skipped: 1 });
   assert.equal(decodeShare("#other"), undefined);
   assert.equal(decodeShare(""), undefined);
 });

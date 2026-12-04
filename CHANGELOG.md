@@ -2,6 +2,24 @@
 
 This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- **Car ride**: the inside of a car on Danish roads, by priesjensen (CC0, via Freesound).
+- **Spaceship**: a low, rumbling spaceship interior, by nick121087 (CC0, via Freesound).
+- **Heater**: 90 seconds of steady warm-air noise from a 10-minute recording by u_sqbdol9i82 on Pixabay (Pixabay Content License).
+- **Four new scenes**: *Night drive* (car and rain), *Deep space* (spaceship and brown noise), *Forest dawn* (birdsong, stream and wind) and *Winter night* (heater, wind and a little rain). Birdsong and the heater now have a scene.
+
+### Changed
+
+- **Summer night** replaces *Fan night*: the mine fan with the cricket. In Italian the mine fan is now called *Ventilatore*.
+- **Full rows with 17 sounds.** Pads use 2, 3 or 6 columns, and the last pad is two columns wide. Scenes form four rows of three on wide screens.
+
+### Removed
+
+- **Nebulizer**, and its scene *Nebulizer night*: the synthesized hum sounded artificial and was not relaxing. Saved mixes and shared links that used it still open, without it.
+
 ## 1.2.0 — 2026-11-17
 
 ### Added
